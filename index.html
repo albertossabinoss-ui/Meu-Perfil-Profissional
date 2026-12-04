@@ -144,7 +144,7 @@
         <!-- 1-CLICK ACTION BUTTONS (CTAs) -->
         <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             <!-- WhatsApp (Número registado: 876785377) -->
-            <a href="https://wa.me/258876785377?text=Olá%20Eng.%20Camilo,%20vi%20o%20seu%20portfólio%20digital%20e%20gostaria%20de%20falar%20consigo." 
+            <a href="https://wa.me/258876785377?text=Ola%20Eng.%20Camilo%20Vinte,%20vi%20o%20seu%20portf%C3%B3lio%20digital%20e%20gostaria%20de%20falar%20consigo." 
                target="_blank" rel="noopener noreferrer"
                class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-green-600/20 hover:border-green-500/40 transition group">
                 <i class="fa-brands fa-whatsapp text-2xl text-green-500 group-hover:scale-110 transition mb-1"></i>
@@ -177,10 +177,7 @@
             </button>
 
             <!-- Descarregar CV -->
-            <a id="btnDownloadCV" 
-               href="Curriculum%20Vitae%20-%20Camilo%20Antonio%20Vinte%20Constantino%20(1)_2.pdf" 
-               download="Curriculum-Vitae-Camilo-Antonio-Vinte-Constantino.pdf"
-               onclick="baixarCVSeguro(event)"
+            <a href="Curriculum%20Vitae%20-%20Camilo%20Antonio%20Vinte%20Constantino%20(1).pdf" download 
                class="col-span-2 sm:col-span-1 glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-purple-600/20 hover:border-purple-500/40 transition group">
                 <i class="fa-solid fa-file-arrow-down text-2xl text-purple-400 group-hover:scale-110 transition mb-1"></i>
                 <span class="text-xs font-bold text-white">Descarregar CV</span>
@@ -286,35 +283,35 @@
 
                     <!-- Conteúdo das Abas -->
                     <div id="conteudoFotos" class="cvc-tab-content pt-4 space-y-3">
-                        <p class="text-xs text-gray-400">As suas fotos importadas aparecerão aqui:</p>
+                        <p class="text-xs text-gray-400">Clique sobre qualquer foto para abrir em tela cheia com zoom e baixar no dispositivo:</p>
                         <div id="listFotos" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             <p class="text-xs text-gray-500 italic">Nenhuma foto guardada ainda.</p>
                         </div>
                     </div>
 
                     <div id="conteudoDocumentos" class="cvc-tab-content hidden pt-4 space-y-3">
-                        <p class="text-xs text-gray-400">Certificados, diplomas e relatórios técnicos:</p>
+                        <p class="text-xs text-gray-400">Clique sobre o documento para abrir em tela cheia com zoom ou baixar no dispositivo:</p>
                         <div id="listDocumentos" class="space-y-2">
                             <p class="text-xs text-gray-500 italic">Nenhum documento guardado ainda.</p>
                         </div>
                     </div>
 
                     <div id="conteudoBi" class="cvc-tab-content hidden pt-4 space-y-3">
-                        <p class="text-xs text-gray-400">Bilhete de Identidade e registos de identificação:</p>
+                        <p class="text-xs text-gray-400">Clique sobre o BI para abrir em tela cheia com zoom ou baixar no dispositivo:</p>
                         <div id="listBi" class="space-y-2">
                             <p class="text-xs text-gray-500 italic">Nenhum BI registado ainda.</p>
                         </div>
                     </div>
 
                     <div id="conteudoMusicas" class="cvc-tab-content hidden pt-4 space-y-3">
-                        <p class="text-xs text-gray-400">Músicas guardadas:</p>
+                        <p class="text-xs text-gray-400">Clique sobre a música para abrir em tela cheia ou baixar no dispositivo:</p>
                         <div id="listMusicas" class="space-y-2">
                             <p class="text-xs text-gray-500 italic">Nenhuma música guardada ainda.</p>
                         </div>
                     </div>
 
                     <div id="conteudoVideos" class="cvc-tab-content hidden pt-4 space-y-3">
-                        <p class="text-xs text-gray-400">Vídeos guardados:</p>
+                        <p class="text-xs text-gray-400">Clique sobre o vídeo para abrir em tela cheia com zoom ou baixar no dispositivo:</p>
                         <div id="listVideos" class="space-y-2">
                             <p class="text-xs text-gray-500 italic">Nenhum vídeo guardado ainda.</p>
                         </div>
@@ -322,6 +319,46 @@
                 </div>
             </div>
         </section>
+
+        <!-- VISUALIZADOR EM TELA CHEIA COM ZOOM E BAIXAR NO DISPOSITIVO (ÁREA CVC) -->
+        <div id="modalTelaCheiaCVC" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col">
+            <!-- Barra Superior do Visualizador -->
+            <div class="flex flex-wrap justify-between items-center gap-2 px-4 py-3 bg-[#0B0F17] border-b border-gray-800">
+                <div class="flex items-center space-x-2 min-w-0">
+                    <i class="fa-solid fa-expand text-brand-gold text-sm"></i>
+                    <span id="tituloTelaCheiaCVC" class="text-xs sm:text-sm font-bold text-white truncate">Ficheiro</span>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button type="button" onclick="ajustarZoomCVC(-0.25)" class="bg-gray-800 hover:bg-gray-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold" title="Diminuir zoom">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </button>
+                    <span id="valorZoomCVC" class="text-xs font-semibold text-brand-lightBlue min-w-[44px] text-center">100%</span>
+                    <button type="button" onclick="ajustarZoomCVC(0.25)" class="bg-gray-800 hover:bg-gray-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold" title="Aumentar zoom">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </button>
+                    <button type="button" onclick="resetarZoomCVC()" class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-2.5 py-1.5 rounded-lg text-xs" title="Repor zoom">
+                        1:1
+                    </button>
+
+                    <!-- Botão Baixar no Dispositivo -->
+                    <a id="btnBaixarTelaCheiaCVC" href="#" download=""
+                       class="bg-brand-blue hover:bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Baixar no Dispositivo</span>
+                    </a>
+
+                    <button type="button" onclick="fecharTelaCheiaCVC()" class="bg-red-600/20 hover:bg-red-600/40 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg text-xs font-bold">
+                        Fechar X
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área Central de Exibição em Tela Cheia -->
+            <div id="corpoTelaCheiaCVC" class="flex-1 overflow-auto flex items-center justify-center p-4">
+                <!-- Conteúdo dinâmico inserido via JS -->
+            </div>
+        </div>
 
         <!-- INTERACTIVE BUSINESS CARD & QR CODE -->
         <section id="cartao" class="space-y-4">
@@ -621,8 +658,7 @@
 
     <!-- JAVASCRIPT FUNCTIONS -->
     <script>
-        const pdfFileName = "Curriculum Vitae - Camilo Antonio Vinte Constantino (1)_2.pdf";
-        const pdfDownloadName = "Curriculum-Vitae-Camilo-Antonio-Vinte-Constantino.pdf";
+        let zoomAtualCVC = 1;
 
         // Abrir / Fechar escolha de número para chamada
         function abrirModalChamada() {
@@ -631,32 +667,6 @@
 
         function fecharModalChamada() {
             document.getElementById('modalChamada').classList.add('hidden');
-        }
-
-        // Download seguro do CV com fallback caso o navegador bloqueie link direto
-        function baixarCVSeguro(event) {
-            const pdfUrl = encodeURI(pdfFileName);
-            fetch(pdfUrl)
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("PDF não encontrado");
-                    }
-                    return response.blob();
-                })
-                .then(blob => {
-                    event.preventDefault();
-                    const blobUrl = URL.createObjectURL(blob);
-                    const a = document.createElement("a");
-                    a.href = blobUrl;
-                    a.download = pdfDownloadName;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-                })
-                .catch(() => {
-                    window.open(pdfUrl, "_blank", "noopener,noreferrer");
-                });
         }
 
         // Generate Dynamic QR Code on page load
@@ -726,7 +736,7 @@
             reader.onload = function(e) {
                 const fileData = {
                     nome: file.name,
-                    tipo: file.type,
+                    tipo: file.type || 'application/octet-stream',
                     url: e.target.result,
                     data: new Date().toLocaleDateString('pt-PT')
                 };
@@ -735,6 +745,7 @@
                 localStorage.setItem('cvc_private_files', JSON.stringify(cvcStorage));
                 fileInput.value = '';
                 atualizarContadores();
+                mudarAbaCVC(categoria);
                 alert(`Ficheiro "${file.name}" importado e guardado com sucesso na aba ${categoria.toUpperCase()}!`);
             };
 
@@ -751,24 +762,26 @@
         }
 
         function renderizarFicheiros() {
-            // Render Fotos
+            // Render Fotos (clicar abre em tela cheia com zoom + baixar no dispositivo)
             const listFotos = document.getElementById('listFotos');
             if (cvcStorage.fotos.length === 0) {
                 listFotos.innerHTML = '<p class="text-xs text-gray-500 italic col-span-full">Nenhuma foto guardada ainda.</p>';
             } else {
                 listFotos.innerHTML = cvcStorage.fotos.map((f, index) => `
-                    <div class="bg-brand-dark p-2 rounded-xl border border-gray-800 space-y-1 relative group">
-                        <img src="${f.url}" alt="${f.nome}" class="w-full h-24 object-cover rounded-lg">
-                        <p class="text-[10px] text-gray-300 truncate">${f.nome}</p>
-                        <div class="flex justify-between items-center text-[10px]">
-                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Descarregar</a>
+                    <div class="bg-brand-dark p-2 rounded-xl border border-gray-800 space-y-1.5 relative group">
+                        <img src="${f.url}" alt="${f.nome}" onclick="abrirTelaCheiaCVC('fotos', ${index})"
+                             class="w-full h-24 object-cover rounded-lg cursor-zoom-in hover:opacity-90 transition">
+                        <p onclick="abrirTelaCheiaCVC('fotos', ${index})" class="text-[10px] text-gray-300 truncate cursor-pointer hover:text-brand-lightBlue">${f.nome}</p>
+                        <div class="flex justify-between items-center text-[10px] pt-0.5">
+                            <button type="button" onclick="abrirTelaCheiaCVC('fotos', ${index})" class="text-brand-gold hover:underline font-semibold">Tela Cheia</button>
+                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Baixar</a>
                             <button type="button" onclick="apagarFicheiro('fotos', ${index})" class="text-red-400 hover:text-red-300">Apagar</button>
                         </div>
                     </div>
                 `).join('');
             }
 
-            // Render Documentos, BI, Músicas, Vídeos
+            // Render Documentos, BI, Músicas, Vídeos (clicar abre em tela cheia com zoom + baixar no dispositivo)
             renderizarListaGenerica('documentos', 'listDocumentos', 'Nenhum documento guardado ainda.');
             renderizarListaGenerica('bi', 'listBi', 'Nenhum BI registado ainda.');
             renderizarListaGenerica('musicas', 'listMusicas', 'Nenhuma música guardada ainda.');
@@ -782,18 +795,106 @@
                 container.innerHTML = `<p class="text-xs text-gray-500 italic">${vazioTexto}</p>`;
             } else {
                 container.innerHTML = itens.map((f, index) => `
-                    <div class="bg-brand-dark p-3 rounded-xl border border-gray-800 flex justify-between items-center text-xs">
-                        <div class="space-y-0.5 truncate pr-2">
-                            <p class="font-bold text-white truncate">${f.nome}</p>
-                            <p class="text-[10px] text-gray-400">Adicionado em: ${f.data}</p>
+                    <div class="bg-brand-dark p-3 rounded-xl border border-gray-800 hover:border-brand-blue/50 flex justify-between items-center text-xs transition">
+                        <div onclick="abrirTelaCheiaCVC('${categoria}', ${index})" class="space-y-0.5 truncate pr-2 cursor-pointer flex-1">
+                            <p class="font-bold text-white truncate hover:text-brand-lightBlue">${f.nome}</p>
+                            <p class="text-[10px] text-gray-400">Adicionado em: ${f.data} • Clique para abrir em tela cheia</p>
                         </div>
                         <div class="flex items-center space-x-3 whitespace-nowrap">
-                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Descarregar / Abrir</a>
+                            <button type="button" onclick="abrirTelaCheiaCVC('${categoria}', ${index})" class="text-brand-gold hover:underline font-semibold">Abrir</button>
+                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Baixar</a>
                             <button type="button" onclick="apagarFicheiro('${categoria}', ${index})" class="text-red-400 hover:text-red-300">Apagar</button>
                         </div>
                     </div>
                 `).join('');
             }
+        }
+
+        // Abrir ficheiro em tela cheia com zoom e botão de baixar no dispositivo
+        function abrirTelaCheiaCVC(categoria, index) {
+            const ficheiro = cvcStorage[categoria][index];
+            if (!ficheiro) return;
+
+            const modal = document.getElementById('modalTelaCheiaCVC');
+            const titulo = document.getElementById('tituloTelaCheiaCVC');
+            const corpo = document.getElementById('corpoTelaCheiaCVC');
+            const btnBaixar = document.getElementById('btnBaixarTelaCheiaCVC');
+
+            titulo.textContent = ficheiro.nome;
+            btnBaixar.href = ficheiro.url;
+            btnBaixar.setAttribute('download', ficheiro.nome);
+
+            zoomAtualCVC = 1;
+            document.getElementById('valorZoomCVC').textContent = '100%';
+
+            const nomeMinusculo = (ficheiro.nome || '').toLowerCase();
+            const tipoMinusculo = (ficheiro.tipo || '').toLowerCase();
+
+            if (tipoMinusculo.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg)$/.test(nomeMinusculo)) {
+                corpo.innerHTML = `
+                    <img id="elementoZoomCVC" src="${ficheiro.url}" alt="${ficheiro.nome}"
+                         style="transform: scale(1); transform-origin: center center;"
+                         class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transition-transform duration-150 select-none">
+                `;
+            } else if (tipoMinusculo === 'application/pdf' || nomeMinusculo.endsWith('.pdf')) {
+                corpo.innerHTML = `
+                    <div id="elementoZoomCVC" style="transform: scale(1); transform-origin: top center;"
+                         class="w-full max-w-4xl h-[82vh] transition-transform duration-150">
+                        <iframe src="${ficheiro.url}" class="w-full h-full rounded-xl border border-gray-800 bg-white"></iframe>
+                    </div>
+                `;
+            } else if (tipoMinusculo.startsWith('video/') || /\.(mp4|webm|ogg|mov|mkv)$/.test(nomeMinusculo)) {
+                corpo.innerHTML = `
+                    <div id="elementoZoomCVC" style="transform: scale(1); transform-origin: center center;"
+                         class="w-full max-w-3xl transition-transform duration-150">
+                        <video src="${ficheiro.url}" controls autoplay class="w-full max-h-[78vh] rounded-xl bg-black border border-gray-800"></video>
+                    </div>
+                `;
+            } else if (tipoMinusculo.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac)$/.test(nomeMinusculo)) {
+                corpo.innerHTML = `
+                    <div id="elementoZoomCVC" style="transform: scale(1); transform-origin: center center;"
+                         class="bg-brand-card border border-gray-800 p-6 rounded-2xl w-full max-w-md text-center space-y-4 transition-transform duration-150">
+                        <i class="fa-solid fa-music text-4xl text-brand-gold"></i>
+                        <p class="text-sm font-bold text-white break-all">${ficheiro.nome}</p>
+                        <audio src="${ficheiro.url}" controls autoplay class="w-full"></audio>
+                    </div>
+                `;
+            } else {
+                corpo.innerHTML = `
+                    <div id="elementoZoomCVC" style="transform: scale(1); transform-origin: center center;"
+                         class="bg-brand-card border border-gray-800 p-6 rounded-2xl w-full max-w-lg text-center space-y-4 transition-transform duration-150">
+                        <i class="fa-solid fa-file-lines text-4xl text-brand-lightBlue"></i>
+                        <p class="text-sm font-bold text-white break-all">${ficheiro.nome}</p>
+                        <p class="text-xs text-gray-400">Use o botão <strong>Baixar no Dispositivo</strong> acima para guardar ou abrir este ficheiro no aparelho.</p>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function ajustarZoomCVC(delta) {
+            zoomAtualCVC = Math.min(3, Math.max(0.5, Number((zoomAtualCVC + delta).toFixed(2))));
+            const alvo = document.getElementById('elementoZoomCVC');
+            if (alvo) {
+                alvo.style.transform = `scale(${zoomAtualCVC})`;
+            }
+            document.getElementById('valorZoomCVC').textContent = `${Math.round(zoomAtualCVC * 100)}%`;
+        }
+
+        function resetarZoomCVC() {
+            zoomAtualCVC = 1;
+            const alvo = document.getElementById('elementoZoomCVC');
+            if (alvo) {
+                alvo.style.transform = 'scale(1)';
+            }
+            document.getElementById('valorZoomCVC').textContent = '100%';
+        }
+
+        function fecharTelaCheiaCVC() {
+            const modal = document.getElementById('modalTelaCheiaCVC');
+            document.getElementById('corpoTelaCheiaCVC').innerHTML = '';
+            modal.classList.add('hidden');
         }
 
         function apagarFicheiro(categoria, index) {
@@ -857,7 +958,7 @@
             const service = document.getElementById('serviceType').value;
             const message = document.getElementById('messageText').value.trim();
 
-            const rawMsg = `Olá Eng. Camilo! Meu nome é ${name} (${phone}).\n\n*Área de Interesse:* ${service}\n*Detalhes:* ${message}`;
+            const rawMsg = `Ola Eng. Camilo Vinte! Meu nome é ${name} (${phone}).\n\n*Área de Interesse:* ${service}\n*Detalhes:* ${message}`;
             const whatsappUrl = `https://wa.me/258876785377?text=${encodeURIComponent(rawMsg)}`;
             
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

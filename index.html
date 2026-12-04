@@ -33,6 +33,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- QR Code Generator JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Firebase SDK (Compat para funcionamento direto em HTML simples) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
     <style>
         body {
             background-color: #0B0F17;
@@ -61,7 +65,6 @@
         .glow-gold {
             box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -90,7 +93,6 @@
                 <a href="#cartao" class="text-gray-300 hover:text-brand-lightBlue transition">Cartão</a>
                 <a href="#competencias" class="text-gray-300 hover:text-brand-lightBlue transition">Serviços</a>
                 <a href="#experiencia" class="text-gray-300 hover:text-brand-lightBlue transition">Carreira</a>
-                <!-- Botão de Acesso à Área Privada CVC -->
                 <button type="button" onclick="tentarAcederCVC()" class="bg-brand-gold/20 text-brand-gold border border-brand-gold/40 px-2.5 py-1 rounded-lg transition font-bold flex items-center space-x-1 hover:bg-brand-gold hover:text-brand-dark">
                     <i class="fa-solid fa-lock text-xs"></i>
                     <span>CVC</span>
@@ -105,7 +107,6 @@
         <!-- HEADER SECTION & PROFILE HERO -->
         <section class="gradient-border glow-blue">
             <div class="gradient-border-inner p-6 md:p-8 flex flex-col md:flex-row items-center text-center md:text-left gap-6">
-                <!-- Profile Image (1.png) -->
                 <div class="relative group">
                     <div class="w-32 h-32 md:w-36 md:h-36 rounded-full p-1 bg-gradient-to-tr from-brand-blue to-brand-gold">
                         <img src="1.png" 
@@ -116,7 +117,6 @@
                     <span class="absolute bottom-1 right-1 bg-green-500 border-2 border-brand-dark w-4 h-4 rounded-full" title="Disponível para projetos"></span>
                 </div>
 
-                <!-- Info Header -->
                 <div class="flex-1 space-y-2">
                     <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold bg-brand-gold/10 rounded-full border border-brand-gold/20">
                         Curriculum Vitae • Perfil Profissional
@@ -131,7 +131,6 @@
                         Engenheiro Eléctrico com experiência em manutenção de redes elétricas de média e baixa tensão (MT/BT), atuando na EDM como Técnico de Manutenção e Inspetor, com forte atuação na gestão de Ordens de Trabalho (OT's), inspeção técnica, coordenação de atividades operacionais, postos de transformação e segurança elétrica.
                     </p>
 
-                    <!-- Fast Meta Info -->
                     <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-4 text-xs text-gray-400">
                         <span class="flex items-center"><i class="fa-solid fa-location-dot text-brand-gold mr-1.5"></i> Maputo - Matola</span>
                         <span class="flex items-center"><i class="fa-solid fa-briefcase text-brand-blue mr-1.5"></i> EDM (MT/BT &amp; Inspeção)</span>
@@ -143,7 +142,6 @@
 
         <!-- 1-CLICK ACTION BUTTONS (CTAs) -->
         <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-            <!-- WhatsApp (Número registado: 876785377) -->
             <a href="https://wa.me/258876785377?text=Ola%20Eng.%20Camilo%20Vinte,%20vi%20o%20seu%20portf%C3%B3lio%20digital%20e%20gostaria%20de%20falar%20consigo." 
                target="_blank" rel="noopener noreferrer"
                class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-green-600/20 hover:border-green-500/40 transition group">
@@ -152,7 +150,6 @@
                 <span class="text-[10px] text-gray-400">876785377</span>
             </a>
 
-            <!-- Ligar (Escolher entre 846785377 e 876785377) -->
             <button type="button" onclick="abrirModalChamada()" 
                     class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-brand-blue/20 hover:border-brand-blue/40 transition group">
                 <i class="fa-solid fa-phone text-2xl text-brand-blue group-hover:scale-110 transition mb-1"></i>
@@ -160,7 +157,6 @@
                 <span class="text-[10px] text-gray-400">Escolher número</span>
             </button>
 
-            <!-- E-mail -->
             <a href="mailto:camilovinte037@gmail.com" 
                class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-red-500/20 hover:border-red-500/40 transition group">
                 <i class="fa-solid fa-envelope text-2xl text-red-400 group-hover:scale-110 transition mb-1"></i>
@@ -168,7 +164,6 @@
                 <span class="text-[10px] text-gray-400">camilovinte037@gmail.com</span>
             </a>
 
-            <!-- Guardar Contacto (vCard) -->
             <button type="button" onclick="downloadVCard()" 
                     class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-brand-gold/20 hover:border-brand-gold/40 transition group">
                 <i class="fa-solid fa-address-book text-2xl text-brand-gold group-hover:scale-110 transition mb-1"></i>
@@ -176,7 +171,6 @@
                 <span class="text-[10px] text-gray-400">Adicionar à Agenda</span>
             </button>
 
-            <!-- Descarregar CV -->
             <a href="Curriculum%20Vitae%20-%20Camilo%20Antonio%20Vinte%20Constantino%20(1).pdf" download 
                class="col-span-2 sm:col-span-1 glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-purple-600/20 hover:border-purple-500/40 transition group">
                 <i class="fa-solid fa-file-arrow-down text-2xl text-purple-400 group-hover:scale-110 transition mb-1"></i>
@@ -229,15 +223,15 @@
             </div>
         </div>
 
-        <!-- ÁREA PRIVADA CVC (GESTÃO DE FICHEIROS SEGURO) -->
+        <!-- ÁREA PRIVADA CVC (FIREBASE FIRESTORE + STORAGE) -->
         <section id="areaCVC" class="hidden gradient-border glow-gold transition-all duration-300">
             <div class="gradient-border-inner p-6 space-y-6">
                 <div class="flex justify-between items-center border-b border-gray-800 pb-4">
                     <div class="flex items-center space-x-2">
                         <div class="w-8 h-8 rounded-lg bg-brand-gold text-brand-dark flex items-center justify-center font-bold text-sm">CVC</div>
                         <div>
-                            <h2 class="text-base font-bold text-white">Área Privada Protegida</h2>
-                            <p class="text-[10px] text-brand-gold">Acesso Autorizado — Camilo Constantino</p>
+                            <h2 class="text-base font-bold text-white">Área Privada Protegida (Nuvem Firebase)</h2>
+                            <p id="statusSyncCVC" class="text-[10px] text-brand-gold">Sincronização ativa entre dispositivos</p>
                         </div>
                     </div>
                     <button type="button" onclick="fecharCVC()" class="text-xs text-gray-400 hover:text-white bg-gray-800 px-3 py-1 rounded-lg">Fechar X</button>
@@ -246,7 +240,7 @@
                 <!-- Painel de Importação de Ficheiros -->
                 <div class="bg-brand-dark/60 p-4 rounded-xl border border-gray-800 space-y-3">
                     <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center">
-                        <i class="fa-solid fa-cloud-arrow-up text-brand-blue mr-2"></i> Importar Novo Ficheiro
+                        <i class="fa-solid fa-cloud-arrow-up text-brand-blue mr-2"></i> Importar Novo Ficheiro para a Nuvem
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -263,12 +257,13 @@
                             <label class="block text-[10px] text-gray-400 mb-1">Selecionar Ficheiro do Aparelho</label>
                             <div class="flex gap-2">
                                 <input type="file" id="fileInput" class="w-full bg-brand-dark border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-gray-300 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-gold file:text-brand-dark hover:file:bg-brand-goldHover">
-                                <button type="button" onclick="importarFicheiro()" class="bg-brand-blue hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap transition">
+                                <button type="button" id="btnGuardarCVC" onclick="importarFicheiro()" class="bg-brand-blue hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap transition">
                                     Guardar
                                 </button>
                             </div>
                         </div>
                     </div>
+                    <p id="progressoUploadCVC" class="text-[11px] text-brand-lightBlue hidden"></p>
                 </div>
 
                 <!-- Abas Internas da Área Privada -->
@@ -281,7 +276,6 @@
                         <button type="button" onclick="mudarAbaCVC('videos')" id="tabBtnVideos" class="px-3 py-1.5 rounded-lg font-medium text-gray-300 hover:bg-gray-800 transition">Vídeos (<span id="countVideos">0</span>)</button>
                     </div>
 
-                    <!-- Conteúdo das Abas -->
                     <div id="conteudoFotos" class="cvc-tab-content pt-4 space-y-3">
                         <p class="text-xs text-gray-400">Clique sobre qualquer foto para abrir em tela cheia com zoom e baixar no dispositivo:</p>
                         <div id="listFotos" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -322,7 +316,6 @@
 
         <!-- VISUALIZADOR EM TELA CHEIA COM ZOOM E BAIXAR NO DISPOSITIVO (ÁREA CVC) -->
         <div id="modalTelaCheiaCVC" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col">
-            <!-- Barra Superior do Visualizador -->
             <div class="flex flex-wrap justify-between items-center gap-2 px-4 py-3 bg-[#0B0F17] border-b border-gray-800">
                 <div class="flex items-center space-x-2 min-w-0">
                     <i class="fa-solid fa-expand text-brand-gold text-sm"></i>
@@ -341,8 +334,7 @@
                         1:1
                     </button>
 
-                    <!-- Botão Baixar no Dispositivo -->
-                    <a id="btnBaixarTelaCheiaCVC" href="#" download=""
+                    <a id="btnBaixarTelaCheiaCVC" href="#" download="" target="_blank" rel="noopener noreferrer"
                        class="bg-brand-blue hover:bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 transition">
                         <i class="fa-solid fa-download"></i>
                         <span>Baixar no Dispositivo</span>
@@ -354,10 +346,7 @@
                 </div>
             </div>
 
-            <!-- Área Central de Exibição em Tela Cheia -->
-            <div id="corpoTelaCheiaCVC" class="flex-1 overflow-auto flex items-center justify-center p-4">
-                <!-- Conteúdo dinâmico inserido via JS -->
-            </div>
+            <div id="corpoTelaCheiaCVC" class="flex-1 overflow-auto flex items-center justify-center p-4"></div>
         </div>
 
         <!-- INTERACTIVE BUSINESS CARD & QR CODE -->
@@ -370,15 +359,12 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Virtual Business Card (Front) -->
                 <div class="gradient-border">
                     <div class="gradient-border-inner p-6 flex flex-col justify-between h-56 relative overflow-hidden">
-                        <!-- Card Watermark Background -->
                         <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-white pointer-events-none">
                             <i class="fa-solid fa-bolt"></i>
                         </div>
 
-                        <!-- Card Header -->
                         <div class="flex justify-between items-start">
                             <div>
                                 <h3 class="font-bold text-base md:text-lg text-white">Camilo António Vinte Constantino</h3>
@@ -387,14 +373,12 @@
                             <span class="px-2 py-1 bg-brand-blue/20 text-brand-blue border border-brand-blue/30 rounded text-[10px] font-bold">CVC</span>
                         </div>
 
-                        <!-- Card Details -->
                         <div class="space-y-1 text-xs text-gray-300">
                             <p><i class="fa-solid fa-phone text-brand-gold w-4"></i> +258 846785377 / 876785377</p>
                             <p><i class="fa-solid fa-envelope text-brand-gold w-4"></i> camilovinte037@gmail.com</p>
                             <p><i class="fa-solid fa-location-dot text-brand-gold w-4"></i> Maputo - Matola</p>
                         </div>
 
-                        <!-- Card Footer -->
                         <div class="pt-3 border-t border-gray-800 flex justify-between items-center text-[10px] text-gray-400">
                             <span>Manutenção Industrial • Automação &amp; Energia</span>
                             <span class="text-brand-gold">EDM • MT/BT</span>
@@ -402,7 +386,6 @@
                     </div>
                 </div>
 
-                <!-- QR Code Display Container -->
                 <div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-3">
                     <h3 class="text-sm font-semibold text-gray-200">Digitalizar para Partilhar Contacto</h3>
                     <div id="qrcode" class="p-3 bg-white rounded-xl shadow-lg"></div>
@@ -423,7 +406,6 @@
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- Competency 1: Habilidades Técnicas -->
                 <div class="glass-card p-5 rounded-2xl border-t-2 border-brand-blue hover:border-brand-lightBlue transition space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-brand-blue/20 text-brand-blue flex items-center justify-center text-xl font-bold">
                         <i class="fa-solid fa-tower-broadcast"></i>
@@ -440,7 +422,6 @@
                     </ul>
                 </div>
 
-                <!-- Competency 2: Competências Comportamentais -->
                 <div class="glass-card p-5 rounded-2xl border-t-2 border-brand-gold hover:border-amber-400 transition space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center text-xl font-bold">
                         <i class="fa-solid fa-people-group"></i>
@@ -454,7 +435,6 @@
                     </ul>
                 </div>
 
-                <!-- Competency 3: Ferramentas & Idiomas -->
                 <div class="glass-card p-5 rounded-2xl border-t-2 border-green-500 hover:border-green-400 transition space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center text-xl font-bold">
                         <i class="fa-solid fa-sliders"></i>
@@ -477,7 +457,6 @@
             </h2>
 
             <div class="glass-card p-6 rounded-2xl space-y-6">
-                <!-- Item 1 -->
                 <div class="relative pl-6 border-l-2 border-brand-blue space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-blue border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -490,7 +469,6 @@
                     </p>
                 </div>
 
-                <!-- Item 2 -->
                 <div class="relative pl-6 border-l-2 border-brand-gold space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-gold border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -502,7 +480,6 @@
                     </p>
                 </div>
 
-                <!-- Item 3 -->
                 <div class="relative pl-6 border-l-2 border-green-500 space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-green-500 border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -515,7 +492,6 @@
                     </p>
                 </div>
 
-                <!-- Item 4 -->
                 <div class="relative pl-6 border-l-2 border-brand-lightBlue space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-lightBlue border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -528,7 +504,6 @@
                     </p>
                 </div>
 
-                <!-- Item 5 -->
                 <div class="relative pl-6 border-l-2 border-purple-500 space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-purple-500 border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -541,7 +516,6 @@
                     </p>
                 </div>
 
-                <!-- Item 6 -->
                 <div class="relative pl-6 border-l-2 border-gray-500 space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-500 border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -554,7 +528,6 @@
                     </p>
                 </div>
 
-                <!-- Item 7 -->
                 <div class="relative pl-6 border-l-2 border-gray-600 space-y-1">
                     <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-600 border-4 border-brand-dark"></span>
                     <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -658,9 +631,38 @@
 
     <!-- JAVASCRIPT FUNCTIONS -->
     <script>
-        let zoomAtualCVC = 1;
+        const firebaseConfig = {
+            apiKey: "AIzaSyA602xAVhM2zxP1RGMSFcM_YLiccveK2vo",
+            authDomain: "meu-perfil-profissionall.firebaseapp.com",
+            projectId: "meu-perfil-profissionall",
+            storageBucket: "meu-perfil-profissionall.firebasestorage.app",
+            messagingSenderId: "417322032930",
+            appId: "1:417322032930:web:5abc500d449b30dc5e0f7b",
+            measurementId: "G-HYKGD47QKL"
+        };
 
-        // Abrir / Fechar escolha de número para chamada
+        let db = null;
+        let storage = null;
+        let firebaseAtivo = false;
+
+        try {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+            storage = firebase.storage();
+            firebaseAtivo = true;
+        } catch (e) {
+            console.warn("Firebase não inicializado:", e);
+        }
+
+        let zoomAtualCVC = 1;
+        let cvcFiles = {
+            fotos: [],
+            documentos: [],
+            bi: [],
+            musicas: [],
+            videos: []
+        };
+
         function abrirModalChamada() {
             document.getElementById('modalChamada').classList.remove('hidden');
         }
@@ -669,7 +671,6 @@
             document.getElementById('modalChamada').classList.add('hidden');
         }
 
-        // Generate Dynamic QR Code on page load
         window.addEventListener('DOMContentLoaded', () => {
             const qrContainer = document.getElementById("qrcode");
             if (qrContainer && typeof QRCode !== "undefined") {
@@ -683,16 +684,27 @@
                     correctLevel : QRCode.CorrectLevel.H
                 });
             }
-            atualizarContadores();
+
+            if (firebaseAtivo) {
+                escutarFicheirosFirebase();
+            } else {
+                const statusEl = document.getElementById('statusSyncCVC');
+                if (statusEl) {
+                    statusEl.textContent = "Falha na configuração do Firebase";
+                }
+                atualizarContadores();
+            }
         });
 
-        // Função para autenticar e abrir a Área Privada CVC
         function tentarAcederCVC() {
             const senha = prompt("Introduza a palavra-passe da Área Privada CVC:");
             if (senha === "constantino") {
                 const area = document.getElementById('areaCVC');
                 area.classList.remove('hidden');
                 area.scrollIntoView({ behavior: 'smooth' });
+                if (firebaseAtivo) {
+                    escutarFicheirosFirebase();
+                }
             } else if (senha !== null) {
                 alert("Palavra-passe incorreta!");
             }
@@ -702,7 +714,6 @@
             document.getElementById('areaCVC').classList.add('hidden');
         }
 
-        // Sistema de Gestão de Abas da Área Privada
         function mudarAbaCVC(aba) {
             const abas = ['fotos', 'documentos', 'bi', 'musicas', 'videos'];
             abas.forEach(a => {
@@ -716,72 +727,127 @@
             document.getElementById('tabBtn' + activeCap).className = "px-3 py-1.5 rounded-lg font-bold bg-brand-gold text-brand-dark transition";
         }
 
-        // Importar e guardar ficheiros localmente no navegador
-        let cvcStorage = JSON.parse(localStorage.getItem('cvc_private_files')) || {
-            fotos: [], documentos: [], bi: [], musicas: [], videos: []
-        };
+        function escutarFicheirosFirebase() {
+            if (!db) return;
+            const statusEl = document.getElementById('statusSyncCVC');
+            if (statusEl) statusEl.textContent = "Sincronizado em tempo real com Firebase";
+
+            db.collection("cvc_arquivos")
+                .orderBy("criadoEm", "desc")
+                .onSnapshot((snapshot) => {
+                    cvcFiles = { fotos: [], documentos: [], bi: [], musicas: [], videos: [] };
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        const cat = cvcFiles[data.categoria] ? data.categoria : "documentos";
+                        cvcFiles[cat].push({
+                            id: doc.id,
+                            storagePath: data.storagePath || "",
+                            nome: data.nome || "Ficheiro",
+                            tipo: data.tipo || "application/octet-stream",
+                            url: data.url || "",
+                            data: data.data || new Date().toLocaleDateString('pt-PT')
+                        });
+                    });
+                    atualizarContadores();
+                }, (err) => {
+                    console.error("Erro ao ler Firestore:", err);
+                    if (statusEl) statusEl.textContent = "Ative o Firestore / Storage e verifique as regras no Firebase";
+                });
+        }
 
         function importarFicheiro() {
+            if (!firebaseAtivo || !db || !storage) {
+                alert("Firebase não está ativo.");
+                return;
+            }
+
             const categoria = document.getElementById('fileCategory').value;
             const fileInput = document.getElementById('fileInput');
+            const progressoEl = document.getElementById('progressoUploadCVC');
+            const btnGuardar = document.getElementById('btnGuardarCVC');
 
-            if (fileInput.files.length === 0) {
+            if (!fileInput || fileInput.files.length === 0) {
                 alert("Por favor selecione um ficheiro primeiro!");
                 return;
             }
 
             const file = fileInput.files[0];
-            const reader = new FileReader();
+            const nomeLimpo = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const storagePath = `cvc_privado/${categoria}/${Date.now()}_${nomeLimpo}`;
+            const storageRef = storage.ref().child(storagePath);
 
-            reader.onload = function(e) {
-                const fileData = {
-                    nome: file.name,
-                    tipo: file.type || 'application/octet-stream',
-                    url: e.target.result,
-                    data: new Date().toLocaleDateString('pt-PT')
-                };
+            btnGuardar.disabled = true;
+            progressoEl.classList.remove('hidden');
+            progressoEl.textContent = `A enviar "${file.name}" para a nuvem...`;
 
-                cvcStorage[categoria].push(fileData);
-                localStorage.setItem('cvc_private_files', JSON.stringify(cvcStorage));
-                fileInput.value = '';
-                atualizarContadores();
-                mudarAbaCVC(categoria);
-                alert(`Ficheiro "${file.name}" importado e guardado com sucesso na aba ${categoria.toUpperCase()}!`);
-            };
+            const uploadTask = storageRef.put(file);
 
-            reader.readAsDataURL(file);
+            uploadTask.on(
+                'state_changed',
+                (snapshot) => {
+                    const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                    progressoEl.textContent = `A enviar "${file.name}": ${pct}%`;
+                },
+                (error) => {
+                    console.error("Erro no upload:", error);
+                    btnGuardar.disabled = false;
+                    progressoEl.textContent = "Falha ao enviar ficheiro para o Firebase Storage (verifique se o Storage está ativado).";
+                    alert("Erro ao enviar o ficheiro para a nuvem.");
+                },
+                async () => {
+                    try {
+                        const downloadUrl = await uploadTask.snapshot.ref.getDownloadURL();
+                        await db.collection("cvc_arquivos").add({
+                            categoria: categoria,
+                            nome: file.name,
+                            tipo: file.type || 'application/octet-stream',
+                            url: downloadUrl,
+                            storagePath: storagePath,
+                            data: new Date().toLocaleDateString('pt-PT'),
+                            criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+
+                        fileInput.value = '';
+                        btnGuardar.disabled = false;
+                        progressoEl.textContent = `Ficheiro "${file.name}" guardado e disponível em qualquer dispositivo!`;
+                        mudarAbaCVC(categoria);
+                    } catch (err) {
+                        console.error("Erro ao gravar no Firestore:", err);
+                        btnGuardar.disabled = false;
+                        alert("Ficheiro enviado, mas falhou ao registar no Firestore (verifique se o Firestore está criado).");
+                    }
+                }
+            );
         }
 
         function atualizarContadores() {
-            document.getElementById('countFotos').innerText = cvcStorage.fotos.length;
-            document.getElementById('countDocumentos').innerText = cvcStorage.documentos.length;
-            document.getElementById('countBi').innerText = cvcStorage.bi.length;
-            document.getElementById('countMusicas').innerText = cvcStorage.musicas.length;
-            document.getElementById('countVideos').innerText = cvcStorage.videos.length;
+            document.getElementById('countFotos').innerText = cvcFiles.fotos.length;
+            document.getElementById('countDocumentos').innerText = cvcFiles.documentos.length;
+            document.getElementById('countBi').innerText = cvcFiles.bi.length;
+            document.getElementById('countMusicas').innerText = cvcFiles.musicas.length;
+            document.getElementById('countVideos').innerText = cvcFiles.videos.length;
             renderizarFicheiros();
         }
 
         function renderizarFicheiros() {
-            // Render Fotos (clicar abre em tela cheia com zoom + baixar no dispositivo)
             const listFotos = document.getElementById('listFotos');
-            if (cvcStorage.fotos.length === 0) {
+            if (cvcFiles.fotos.length === 0) {
                 listFotos.innerHTML = '<p class="text-xs text-gray-500 italic col-span-full">Nenhuma foto guardada ainda.</p>';
             } else {
-                listFotos.innerHTML = cvcStorage.fotos.map((f, index) => `
+                listFotos.innerHTML = cvcFiles.fotos.map((f, index) => `
                     <div class="bg-brand-dark p-2 rounded-xl border border-gray-800 space-y-1.5 relative group">
                         <img src="${f.url}" alt="${f.nome}" onclick="abrirTelaCheiaCVC('fotos', ${index})"
                              class="w-full h-24 object-cover rounded-lg cursor-zoom-in hover:opacity-90 transition">
                         <p onclick="abrirTelaCheiaCVC('fotos', ${index})" class="text-[10px] text-gray-300 truncate cursor-pointer hover:text-brand-lightBlue">${f.nome}</p>
                         <div class="flex justify-between items-center text-[10px] pt-0.5">
                             <button type="button" onclick="abrirTelaCheiaCVC('fotos', ${index})" class="text-brand-gold hover:underline font-semibold">Tela Cheia</button>
-                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Baixar</a>
+                            <a href="${f.url}" download="${f.nome}" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">Baixar</a>
                             <button type="button" onclick="apagarFicheiro('fotos', ${index})" class="text-red-400 hover:text-red-300">Apagar</button>
                         </div>
                     </div>
                 `).join('');
             }
 
-            // Render Documentos, BI, Músicas, Vídeos (clicar abre em tela cheia com zoom + baixar no dispositivo)
             renderizarListaGenerica('documentos', 'listDocumentos', 'Nenhum documento guardado ainda.');
             renderizarListaGenerica('bi', 'listBi', 'Nenhum BI registado ainda.');
             renderizarListaGenerica('musicas', 'listMusicas', 'Nenhuma música guardada ainda.');
@@ -790,7 +856,7 @@
 
         function renderizarListaGenerica(categoria, elementId, vazioTexto) {
             const container = document.getElementById(elementId);
-            const itens = cvcStorage[categoria];
+            const itens = cvcFiles[categoria];
             if (itens.length === 0) {
                 container.innerHTML = `<p class="text-xs text-gray-500 italic">${vazioTexto}</p>`;
             } else {
@@ -802,7 +868,7 @@
                         </div>
                         <div class="flex items-center space-x-3 whitespace-nowrap">
                             <button type="button" onclick="abrirTelaCheiaCVC('${categoria}', ${index})" class="text-brand-gold hover:underline font-semibold">Abrir</button>
-                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Baixar</a>
+                            <a href="${f.url}" download="${f.nome}" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">Baixar</a>
                             <button type="button" onclick="apagarFicheiro('${categoria}', ${index})" class="text-red-400 hover:text-red-300">Apagar</button>
                         </div>
                     </div>
@@ -810,9 +876,8 @@
             }
         }
 
-        // Abrir ficheiro em tela cheia com zoom e botão de baixar no dispositivo
         function abrirTelaCheiaCVC(categoria, index) {
-            const ficheiro = cvcStorage[categoria][index];
+            const ficheiro = cvcFiles[categoria][index];
             if (!ficheiro) return;
 
             const modal = document.getElementById('modalTelaCheiaCVC');
@@ -897,15 +962,23 @@
             modal.classList.add('hidden');
         }
 
-        function apagarFicheiro(categoria, index) {
+        async function apagarFicheiro(categoria, index) {
+            const ficheiro = cvcFiles[categoria][index];
+            if (!ficheiro || !db) return;
+
             if (confirm("Tem certeza que pretende apagar este ficheiro?")) {
-                cvcStorage[categoria].splice(index, 1);
-                localStorage.setItem('cvc_private_files', JSON.stringify(cvcStorage));
-                atualizarContadores();
+                try {
+                    if (ficheiro.storagePath && storage) {
+                        await storage.ref().child(ficheiro.storagePath).delete().catch(() => {});
+                    }
+                    await db.collection("cvc_arquivos").doc(ficheiro.id).delete();
+                } catch (err) {
+                    console.error("Erro ao apagar ficheiro:", err);
+                    alert("Não foi possível apagar o ficheiro.");
+                }
             }
         }
 
-        // Function to dynamically generate and download vCard (.vcf)
         function downloadVCard() {
             const vcardData = [
                 "BEGIN:VCARD",
@@ -933,7 +1006,6 @@
             URL.revokeObjectURL(url);
         }
 
-        // Copy Portfolio Link to Clipboard
         function copyPortfolioLink() {
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(window.location.href).then(() => {
@@ -950,7 +1022,6 @@
             }
         }
 
-        // Handle Quick Contact Form via WhatsApp direct redirect (876785377)
         function handleFormSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('senderName').value.trim();
@@ -966,3 +1037,4 @@
     </script>
 </body>
 </html>
+```[cite: 2]

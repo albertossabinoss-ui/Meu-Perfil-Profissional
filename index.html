@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camilo António Vinte Constantino - Portfólio &amp; Cartão Digital</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0F17',
+                            card: '#151C28',
+                            border: '#232D3F',
+                            blue: '#0284C7',
+                            lightBlue: '#38BDF8',
+                            gold: '#F59E0B',
+                            goldHover: '#D97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Segoe UI', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QR Code Generator JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(21, 28, 40, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(2,132,199,0.4), rgba(245,158,11,0.2));
+            padding: 1px;
+        }
+        .gradient-border-inner {
+            background: #151C28;
+            border-radius: calc(1rem - 1px);
+        }
+        .glow-blue {
+            box-shadow: 0 0 25px rgba(2, 132, 199, 0.25);
+        }
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232D3F;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284C7;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-gray-800 px-4 py-3">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-brand-blue animate-pulse"></span>
+                <span class="font-bold text-sm md:text-base tracking-wide text-white">CVC<span class="text-brand-gold">.digital</span></span>
+            </div>
+            <div class="flex items-center space-x-3 text-xs md:text-sm">
+                <a href="#cartao" class="text-gray-300 hover:text-brand-lightBlue transition">Cartão</a>
+                <a href="#competencias" class="text-gray-300 hover:text-brand-lightBlue transition">Serviços</a>
+                <a href="#experiencia" class="text-gray-300 hover:text-brand-lightBlue transition">Carreira</a>
+                <!-- Botão de Acesso à Área Privada CVC -->
+                <button type="button" onclick="tentarAcederCVC()" class="bg-brand-gold/20 text-brand-gold border border-brand-gold/40 px-2.5 py-1 rounded-lg transition font-bold flex items-center space-x-1 hover:bg-brand-gold hover:text-brand-dark">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                    <span>CVC</span>
+                </button>
+                <a href="#contacto" class="bg-brand-blue hover:bg-blue-600 text-white px-3 py-1.5 rounded-lg transition font-medium">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
+
+        <!-- HEADER SECTION & PROFILE HERO -->
+        <section class="gradient-border glow-blue">
+            <div class="gradient-border-inner p-6 md:p-8 flex flex-col md:flex-row items-center text-center md:text-left gap-6">
+                <!-- Profile Image -->
+                <div class="relative group">
+                    <div class="w-32 h-32 md:w-36 md:h-36 rounded-full p-1 bg-gradient-to-tr from-brand-blue to-brand-gold">
+                        <img src="perfil.png" 
+                             alt="Camilo António Vinte Constantino" 
+                             class="w-full h-full object-cover object-top rounded-full bg-gray-800"
+                             onerror="this.onerror=null; this.src='https://placehold.co/150x150/151C28/38BDF8?text=CVC';">
+                    </div>
+                    <span class="absolute bottom-1 right-1 bg-green-500 border-2 border-brand-dark w-4 h-4 rounded-full" title="Disponível para projetos"></span>
+                </div>
+
+                <!-- Info Header -->
+                <div class="flex-1 space-y-2">
+                    <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold bg-brand-gold/10 rounded-full border border-brand-gold/20">
+                        Curriculum Vitae • Perfil Profissional
+                    </span>
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        Camilo António Vinte Constantino
+                    </h1>
+                    <p class="text-sm md:text-base text-brand-lightBlue font-medium">
+                        Engenheiro Eléctrico <span class="text-gray-500">|</span> Manutenção Industrial <span class="text-gray-500">|</span> Automação &amp; Energia
+                    </p>
+                    <p class="text-xs text-gray-300 leading-relaxed pt-1">
+                        Engenheiro Eléctrico com experiência em manutenção de redes elétricas de média e baixa tensão (MT/BT), atuando na EDM como Técnico de Manutenção e Inspetor, com forte atuação na gestão de Ordens de Trabalho (OT's), inspeção técnica, coordenação de atividades operacionais, postos de transformação e segurança elétrica.
+                    </p>
+
+                    <!-- Fast Meta Info -->
+                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-4 text-xs text-gray-400">
+                        <span class="flex items-center"><i class="fa-solid fa-location-dot text-brand-gold mr-1.5"></i> Maputo - Matola</span>
+                        <span class="flex items-center"><i class="fa-solid fa-briefcase text-brand-blue mr-1.5"></i> EDM (MT/BT &amp; Inspeção)</span>
+                        <span class="flex items-center"><i class="fa-solid fa-graduation-cap text-green-400 mr-1.5"></i> Licenciatura (2019–2024)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1-CLICK ACTION BUTTONS (CTAs) -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/258846785377?text=Olá%20Eng.%20Camilo,%20vi%20o%20seu%20portfólio%20digital%20e%20gostaria%20de%20falar%20consigo." 
+               target="_blank" rel="noopener noreferrer"
+               class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-green-600/20 hover:border-green-500/40 transition group">
+                <i class="fa-brands fa-whatsapp text-2xl text-green-500 group-hover:scale-110 transition mb-1"></i>
+                <span class="text-xs font-bold text-white">WhatsApp</span>
+                <span class="text-[10px] text-gray-400">Mensagem Direta</span>
+            </a>
+
+            <!-- Ligar -->
+            <a href="tel:+258846785377" 
+               class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-brand-blue/20 hover:border-brand-blue/40 transition group">
+                <i class="fa-solid fa-phone text-2xl text-brand-blue group-hover:scale-110 transition mb-1"></i>
+                <span class="text-xs font-bold text-white">Ligar</span>
+                <span class="text-[10px] text-gray-400">846785377 / 876785377</span>
+            </a>
+
+            <!-- E-mail -->
+            <a href="mailto:camilovinte037@gmail.com" 
+               class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-red-500/20 hover:border-red-500/40 transition group">
+                <i class="fa-solid fa-envelope text-2xl text-red-400 group-hover:scale-110 transition mb-1"></i>
+                <span class="text-xs font-bold text-white">E-mail</span>
+                <span class="text-[10px] text-gray-400">camilovinte037@gmail.com</span>
+            </a>
+
+            <!-- Guardar Contacto (vCard) -->
+            <button type="button" onclick="downloadVCard()" 
+                    class="glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-brand-gold/20 hover:border-brand-gold/40 transition group">
+                <i class="fa-solid fa-address-book text-2xl text-brand-gold group-hover:scale-110 transition mb-1"></i>
+                <span class="text-xs font-bold text-white">Guardar VCard</span>
+                <span class="text-[10px] text-gray-400">Adicionar à Agenda</span>
+            </button>
+
+            <!-- Descarregar CV -->
+            <a href="cv.pdf" download="Curriculum-Vitae-Camilo-Antonio-Vinte-Constantino.pdf" 
+               class="col-span-2 sm:col-span-1 glass-card p-3 rounded-xl flex flex-col items-center justify-center text-center hover:bg-purple-600/20 hover:border-purple-500/40 transition group">
+                <i class="fa-solid fa-file-arrow-down text-2xl text-purple-400 group-hover:scale-110 transition mb-1"></i>
+                <span class="text-xs font-bold text-white">Descarregar CV</span>
+                <span class="text-[10px] text-gray-400">Ficheiro PDF</span>
+            </a>
+        </section>
+
+        <!-- ÁREA PRIVADA CVC (GESTÃO DE FICHEIROS SEGURO) -->
+        <section id="areaCVC" class="hidden gradient-border glow-gold transition-all duration-300">
+            <div class="gradient-border-inner p-6 space-y-6">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-lg bg-brand-gold text-brand-dark flex items-center justify-center font-bold text-sm">CVC</div>
+                        <div>
+                            <h2 class="text-base font-bold text-white">Área Privada Protegida</h2>
+                            <p class="text-[10px] text-brand-gold">Acesso Autorizado — Camilo Constantino</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="fecharCVC()" class="text-xs text-gray-400 hover:text-white bg-gray-800 px-3 py-1 rounded-lg">Fechar X</button>
+                </div>
+
+                <!-- Painel de Importação de Ficheiros -->
+                <div class="bg-brand-dark/60 p-4 rounded-xl border border-gray-800 space-y-3">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-brand-blue mr-2"></i> Importar Novo Ficheiro
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-gray-400 mb-1">Categoria de Destino</label>
+                            <select id="fileCategory" class="w-full bg-brand-dark border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-gold">
+                                <option value="fotos">Fotos</option>
+                                <option value="documentos">Documentos / Certificados</option>
+                                <option value="bi">Bilhete de Identidade (BI)</option>
+                                <option value="musicas">Músicas</option>
+                                <option value="videos">Vídeos</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[10px] text-gray-400 mb-1">Selecionar Ficheiro do Aparelho</label>
+                            <div class="flex gap-2">
+                                <input type="file" id="fileInput" class="w-full bg-brand-dark border border-gray-700 rounded-lg px-2 py-1.5 text-xs text-gray-300 file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-gold file:text-brand-dark hover:file:bg-brand-goldHover">
+                                <button type="button" onclick="importarFicheiro()" class="bg-brand-blue hover:bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap transition">
+                                    Guardar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abas Internas da Área Privada -->
+                <div>
+                    <div class="flex flex-wrap gap-2 border-b border-gray-800 pb-3 text-xs">
+                        <button type="button" onclick="mudarAbaCVC('fotos')" id="tabBtnFotos" class="px-3 py-1.5 rounded-lg font-bold bg-brand-gold text-brand-dark transition">Fotos (<span id="countFotos">0</span>)</button>
+                        <button type="button" onclick="mudarAbaCVC('documentos')" id="tabBtnDocumentos" class="px-3 py-1.5 rounded-lg font-medium text-gray-300 hover:bg-gray-800 transition">Documentos (<span id="countDocumentos">0</span>)</button>
+                        <button type="button" onclick="mudarAbaCVC('bi')" id="tabBtnBi" class="px-3 py-1.5 rounded-lg font-medium text-gray-300 hover:bg-gray-800 transition">BI (<span id="countBi">0</span>)</button>
+                        <button type="button" onclick="mudarAbaCVC('musicas')" id="tabBtnMusicas" class="px-3 py-1.5 rounded-lg font-medium text-gray-300 hover:bg-gray-800 transition">Músicas (<span id="countMusicas">0</span>)</button>
+                        <button type="button" onclick="mudarAbaCVC('videos')" id="tabBtnVideos" class="px-3 py-1.5 rounded-lg font-medium text-gray-300 hover:bg-gray-800 transition">Vídeos (<span id="countVideos">0</span>)</button>
+                    </div>
+
+                    <!-- Conteúdo das Abas -->
+                    <div id="conteudoFotos" class="cvc-tab-content pt-4 space-y-3">
+                        <p class="text-xs text-gray-400">As suas fotos importadas aparecerão aqui:</p>
+                        <div id="listFotos" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <p class="text-xs text-gray-500 italic">Nenhuma foto guardada ainda.</p>
+                        </div>
+                    </div>
+
+                    <div id="conteudoDocumentos" class="cvc-tab-content hidden pt-4 space-y-3">
+                        <p class="text-xs text-gray-400">Certificados, diplomas e relatórios técnicos:</p>
+                        <div id="listDocumentos" class="space-y-2">
+                            <p class="text-xs text-gray-500 italic">Nenhum documento guardado ainda.</p>
+                        </div>
+                    </div>
+
+                    <div id="conteudoBi" class="cvc-tab-content hidden pt-4 space-y-3">
+                        <p class="text-xs text-gray-400">Bilhete de Identidade e registos de identificação:</p>
+                        <div id="listBi" class="space-y-2">
+                            <p class="text-xs text-gray-500 italic">Nenhum BI registado ainda.</p>
+                        </div>
+                    </div>
+
+                    <div id="conteudoMusicas" class="cvc-tab-content hidden pt-4 space-y-3">
+                        <p class="text-xs text-gray-400">Músicas guardadas:</p>
+                        <div id="listMusicas" class="space-y-2">
+                            <p class="text-xs text-gray-500 italic">Nenhuma música guardada ainda.</p>
+                        </div>
+                    </div>
+
+                    <div id="conteudoVideos" class="cvc-tab-content hidden pt-4 space-y-3">
+                        <p class="text-xs text-gray-400">Vídeos guardados:</p>
+                        <div id="listVideos" class="space-y-2">
+                            <p class="text-xs text-gray-500 italic">Nenhum vídeo guardado ainda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE BUSINESS CARD & QR CODE -->
+        <section id="cartao" class="space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-white flex items-center">
+                    <i class="fa-solid fa-qrcode text-brand-gold mr-2"></i> Cartão Digital &amp; QR Code
+                </h2>
+                <span class="text-xs text-gray-400">Ideal para redes de contacto</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Virtual Business Card (Front) -->
+                <div class="gradient-border">
+                    <div class="gradient-border-inner p-6 flex flex-col justify-between h-56 relative overflow-hidden">
+                        <!-- Card Watermark Background -->
+                        <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-white pointer-events-none">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+
+                        <!-- Card Header -->
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-base md:text-lg text-white">Camilo António Vinte Constantino</h3>
+                                <p class="text-xs text-brand-lightBlue">Engenheiro Eléctrico</p>
+                            </div>
+                            <span class="px-2 py-1 bg-brand-blue/20 text-brand-blue border border-brand-blue/30 rounded text-[10px] font-bold">CVC</span>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="space-y-1 text-xs text-gray-300">
+                            <p><i class="fa-solid fa-phone text-brand-gold w-4"></i> +258 846785377 / 876785377</p>
+                            <p><i class="fa-solid fa-envelope text-brand-gold w-4"></i> camilovinte037@gmail.com</p>
+                            <p><i class="fa-solid fa-location-dot text-brand-gold w-4"></i> Maputo - Matola</p>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="pt-3 border-t border-gray-800 flex justify-between items-center text-[10px] text-gray-400">
+                            <span>Manutenção Industrial • Automação &amp; Energia</span>
+                            <span class="text-brand-gold">EDM • MT/BT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code Display Container -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-3">
+                    <h3 class="text-sm font-semibold text-gray-200">Digitalizar para Partilhar Contacto</h3>
+                    <div id="qrcode" class="p-3 bg-white rounded-xl shadow-lg"></div>
+                    <p class="text-xs text-gray-400 max-w-xs">
+                        Aponte a câmara do telemóvel para abrir este portfólio instantaneamente.
+                    </p>
+                    <button type="button" onclick="copyPortfolioLink()" class="text-xs text-brand-lightBlue hover:underline flex items-center">
+                        <i class="fa-regular fa-copy mr-1"></i> Copiar Link do Portfólio
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE COMPETENCIES & SERVICES -->
+        <section id="competencias" class="space-y-4">
+            <h2 class="text-lg font-bold text-white flex items-center">
+                <i class="fa-solid fa-bolt text-brand-blue mr-2"></i> Habilidades Técnicas, Competências &amp; Ferramentas
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Competency 1: Habilidades Técnicas -->
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-brand-blue hover:border-brand-lightBlue transition space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-blue/20 text-brand-blue flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Habilidades Técnicas</h3>
+                    <ul class="text-xs text-gray-300 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Sistemas elétricos industriais, prediais e residenciais</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Instalação e manutenção de redes MT/BT</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Sistemas fotovoltaicos</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Automação industrial (PLC e variadores de velocidade)</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Leitura e interpretação de esquemas elétricos</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Sistemas pneumáticos e hidráulicos</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-blue mr-2 mt-0.5"></i> Normas de segurança elétrica</li>
+                    </ul>
+                </div>
+
+                <!-- Competency 2: Competências Comportamentais -->
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-brand-gold hover:border-amber-400 transition space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Competências</h3>
+                    <ul class="text-xs text-gray-300 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-gold mr-2 mt-0.5"></i> Liderança e gestão de equipas</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-gold mr-2 mt-0.5"></i> Organização e planeamento</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-gold mr-2 mt-0.5"></i> Proactividade e pensamento analítico</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-brand-gold mr-2 mt-0.5"></i> Trabalho em equipa e adaptabilidade</li>
+                    </ul>
+                </div>
+
+                <!-- Competency 3: Ferramentas & Idiomas -->
+                <div class="glass-card p-5 rounded-2xl border-t-2 border-green-500 hover:border-green-400 transition space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Ferramentas &amp; Idiomas</h3>
+                    <ul class="text-xs text-gray-300 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mr-2 mt-0.5"></i> <strong>Ferramentas:</strong> CADSIMU, FLUIDSIM, PROTEUS, Microsoft Office</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mr-2 mt-0.5"></i> <strong>Português:</strong> Fluente</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mr-2 mt-0.5"></i> <strong>Inglês:</strong> Intermediário</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-green-400 mr-2 mt-0.5"></i> <strong>Changana:</strong> Intermediário</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK HISTORY TIMELINE -->
+        <section id="experiencia" class="space-y-4">
+            <h2 class="text-lg font-bold text-white flex items-center">
+                <i class="fa-solid fa-timeline text-brand-gold mr-2"></i> Experiências Profissionais
+            </h2>
+
+            <div class="glass-card p-6 rounded-2xl space-y-6">
+                <!-- Item 1 -->
+                <div class="relative pl-6 border-l-2 border-brand-blue space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-blue border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Técnico de Manutenção MT/BT &amp; Inspetor Técnico</h3>
+                        <span class="text-xs text-brand-lightBlue font-semibold">Actualmente</span>
+                    </div>
+                    <p class="text-xs font-semibold text-brand-gold">EDM - Electricidade de Moçambique</p>
+                    <p class="text-xs text-gray-400">
+                        Execução de manutenção preventiva e correctiva em redes de média e baixa tensão; inspeção técnica de infraestruturas elétricas e instalações; organização, gestão e controlo de Ordens de Trabalho (OT's); planeamento e coordenação de equipas de manutenção em campo; identificação e resolução de falhas em sistemas eléctricos; garantia do cumprimento de normas de segurança e procedimentos operacionais; elaboração de relatórios técnicos e registo de intervenções; apoio na melhoria contínua dos processos de manutenção.
+                    </p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative pl-6 border-l-2 border-brand-gold space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-gold border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Técnico Eletricista (Autónomo)</h3>
+                        <span class="text-xs text-gray-400 font-medium">2023 • Maputo</span>
+                    </div>
+                    <p class="text-xs text-gray-400">
+                        Elaboração de projectos eléctricos residenciais e industriais em CAD; instalação e manutenção de sistemas eléctricos; implementação de soluções de automação residencial; dimensionamento e instalação de sistemas fotovoltaicos.
+                    </p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative pl-6 border-l-2 border-green-500 space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-green-500 border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Formador Estagiário - Eletricidade Industrial</h3>
+                        <span class="text-xs text-gray-400 font-medium">2023</span>
+                    </div>
+                    <p class="text-xs font-semibold text-green-400">Centro de Formação de Inhaguene</p>
+                    <p class="text-xs text-gray-400">
+                        Planeamento e execução de circuitos de controlo industrial; formação em aterramento e proteção contra descargas atmosféricas; supervisão de sistemas fotovoltaicos e manutenção de máquinas eléctricas.
+                    </p>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative pl-6 border-l-2 border-brand-lightBlue space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-lightBlue border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Estagiário - Redes BT e Inspeção</h3>
+                        <span class="text-xs text-gray-400 font-medium">2023</span>
+                    </div>
+                    <p class="text-xs font-semibold text-brand-lightBlue">EDM - Boane</p>
+                    <p class="text-xs text-gray-400">
+                        Mapeamento de redes de baixa tensão e levantamento de PTS e PTP; inspeção de instalações elétricas, planeamento de atividades e coordenação de equipas; elaboração de relatórios técnicos.
+                    </p>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="relative pl-6 border-l-2 border-purple-500 space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-purple-500 border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Técnico Estagiário de Manutenção Industrial</h3>
+                        <span class="text-xs text-gray-400 font-medium">2022</span>
+                    </div>
+                    <p class="text-xs font-semibold text-purple-400">Empresa Refrigerantes Spar - Maputo</p>
+                    <p class="text-xs text-gray-400">
+                        Manutenção de equipamentos industriais (transportadoras, misturadoras, impressoras EBS); operação de sistemas de refrigeração, caldeiras e sistemas pneumáticos; desenvolvimento de planos de manutenção preventiva, normas de segurança (HST) e análise de risco.
+                    </p>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="relative pl-6 border-l-2 border-gray-500 space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-500 border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Técnico de Instalação e Manutenção Elétrica</h3>
+                        <span class="text-xs text-gray-400 font-medium">2018</span>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-300">KaMavota</p>
+                    <p class="text-xs text-gray-400">
+                        Construção de linhas de distribuição MT/BT e instalação de postos de transformação; manutenção preventiva e corretiva e aferição de contadores elétricos.
+                    </p>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="relative pl-6 border-l-2 border-gray-600 space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-600 border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Estagiário de Subestação</h3>
+                        <span class="text-xs text-gray-400 font-medium">2013</span>
+                    </div>
+                    <p class="text-xs font-semibold text-gray-300">Subestação Chicamba-Mavuzi</p>
+                    <p class="text-xs text-gray-400">
+                        Manutenção de turbinas e monitorização do funcionamento de postos de transformação.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMIC QUALIFICATIONS -->
+        <section id="formacao" class="space-y-4">
+            <h2 class="text-lg font-bold text-white flex items-center">
+                <i class="fa-solid fa-graduation-cap text-brand-blue mr-2"></i> Formação Académica
+            </h2>
+
+            <div class="glass-card p-6 rounded-2xl space-y-5">
+                <div class="relative pl-6 border-l-2 border-brand-blue space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-blue border-4 border-brand-dark"></span>
+                    <div class="flex flex-wrap justify-between items-baseline gap-2">
+                        <h3 class="font-bold text-white text-sm md:text-base">Licenciatura em Eletricidade de Manutenção Industrial</h3>
+                        <span class="text-xs text-brand-lightBlue font-semibold">2019-2024</span>
+                    </div>
+                    <p class="text-xs text-gray-400">Instituto Superior Dom Bosco</p>
+                </div>
+
+                <div class="relative pl-6 border-l-2 border-brand-gold space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand-gold border-4 border-brand-dark"></span>
+                    <h3 class="font-bold text-white text-sm md:text-base">Eletricidade Instaladora e Automação Industrial (Nível Básico)</h3>
+                    <p class="text-xs text-gray-400">Escola Industrial 25 de Junho • Beira</p>
+                </div>
+
+                <div class="relative pl-6 border-l-2 border-green-500 space-y-1">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-green-500 border-4 border-brand-dark"></span>
+                    <h3 class="font-bold text-white text-sm md:text-base">Ensino Médio Técnico</h3>
+                    <p class="text-xs text-gray-400">Instituto Industrial de Matundo</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK CONTACT FORM / ORÇAMENTO -->
+        <section id="contacto" class="space-y-4">
+            <h2 class="text-lg font-bold text-white flex items-center">
+                <i class="fa-solid fa-paper-plane text-brand-blue mr-2"></i> Pedido de Serviço / Consultoria Técnica
+            </h2>
+
+            <div class="glass-card p-6 rounded-2xl">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-gray-300 font-medium mb-1">Seu Nome</label>
+                            <input type="text" id="senderName" required 
+                                   class="w-full bg-brand-dark/80 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-blue" 
+                                   placeholder="Ex: Carlos Matusse">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-300 font-medium mb-1">Seu Telemóvel / WhatsApp</label>
+                            <input type="tel" id="senderPhone" required 
+                                   class="w-full bg-brand-dark/80 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-blue" 
+                                   placeholder="Ex: 84 123 4567">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-300 font-medium mb-1">Área de Interesse</label>
+                        <select id="serviceType" class="w-full bg-brand-dark/80 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-blue">
+                            <option value="Manutenção MT/BT & Inspeção">Manutenção Elétrica MT/BT &amp; Inspeção Técnica</option>
+                            <option value="Automação Industrial">Automação Industrial (PLC / Variadores)</option>
+                            <option value="Projetos Elétricos & CAD">Projetos Elétricos Residenciais / Industriais</option>
+                            <option value="Sistemas Fotovoltaicos">Sistemas Fotovoltaicos (Energia Solar)</option>
+                            <option value="Outro">Outro assunto</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-300 font-medium mb-1">Descrição do Pedido</label>
+                        <textarea id="messageText" rows="3" required 
+                                  class="w-full bg-brand-dark/80 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-blue" 
+                                  placeholder="Explique o que precisa com detalhes..."></textarea>
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-brand-blue to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-2.5 rounded-lg text-xs tracking-wider uppercase transition shadow-lg">
+                        <i class="fa-brands fa-whatsapp mr-2 text-sm"></i> Enviar Mensagem via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 text-center text-xs text-gray-500 space-y-1">
+        <p>© 2026 Camilo António Vinte Constantino. Todos os direitos reservados.</p>
+        <p>Engenharia Eléctrica • Manutenção Industrial • Automação &amp; Energia</p>
+    </footer>
+
+    <!-- JAVASCRIPT FUNCTIONS -->
+    <script>
+        // Generate Dynamic QR Code on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const qrContainer = document.getElementById("qrcode");
+            if (qrContainer && typeof QRCode !== "undefined") {
+                qrContainer.innerHTML = "";
+                new QRCode(qrContainer, {
+                    text: window.location.href,
+                    width: 120,
+                    height: 120,
+                    colorDark : "#0B0F17",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+            }
+            atualizarContadores();
+        });
+
+        // Função para autenticar e abrir a Área Privada CVC
+        function tentarAcederCVC() {
+            const senha = prompt("Introduza a palavra-passe da Área Privada CVC:");
+            if (senha === "constantino") {
+                const area = document.getElementById('areaCVC');
+                area.classList.remove('hidden');
+                area.scrollIntoView({ behavior: 'smooth' });
+            } else if (senha !== null) {
+                alert("Palavra-passe incorreta!");
+            }
+        }
+
+        function fecharCVC() {
+            document.getElementById('areaCVC').classList.add('hidden');
+        }
+
+        // Sistema de Gestão de Abas da Área Privada
+        function mudarAbaCVC(aba) {
+            const abas = ['fotos', 'documentos', 'bi', 'musicas', 'videos'];
+            abas.forEach(a => {
+                const cap = a.charAt(0).toUpperCase() + a.slice(1);
+                document.getElementById('conteudo' + cap).classList.add('hidden');
+                document.getElementById('tabBtn' + cap).className = "px-3 py-1.5 rounded-lg font-medium text-gray-300 hover:bg-gray-800 transition";
+            });
+
+            const activeCap = aba.charAt(0).toUpperCase() + aba.slice(1);
+            document.getElementById('conteudo' + activeCap).classList.remove('hidden');
+            document.getElementById('tabBtn' + activeCap).className = "px-3 py-1.5 rounded-lg font-bold bg-brand-gold text-brand-dark transition";
+        }
+
+        // Importar e guardar ficheiros localmente no navegador
+        let cvcStorage = JSON.parse(localStorage.getItem('cvc_private_files')) || {
+            fotos: [], documentos: [], bi: [], musicas: [], videos: []
+        };
+
+        function importarFicheiro() {
+            const categoria = document.getElementById('fileCategory').value;
+            const fileInput = document.getElementById('fileInput');
+
+            if (fileInput.files.length === 0) {
+                alert("Por favor selecione um ficheiro primeiro!");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const fileData = {
+                    nome: file.name,
+                    tipo: file.type,
+                    url: e.target.result,
+                    data: new Date().toLocaleDateString('pt-PT')
+                };
+
+                cvcStorage[categoria].push(fileData);
+                localStorage.setItem('cvc_private_files', JSON.stringify(cvcStorage));
+                fileInput.value = '';
+                atualizarContadores();
+                alert(`Ficheiro "${file.name}" importado e guardado com sucesso na aba ${categoria.toUpperCase()}!`);
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function atualizarContadores() {
+            document.getElementById('countFotos').innerText = cvcStorage.fotos.length;
+            document.getElementById('countDocumentos').innerText = cvcStorage.documentos.length;
+            document.getElementById('countBi').innerText = cvcStorage.bi.length;
+            document.getElementById('countMusicas').innerText = cvcStorage.musicas.length;
+            document.getElementById('countVideos').innerText = cvcStorage.videos.length;
+            renderizarFicheiros();
+        }
+
+        function renderizarFicheiros() {
+            // Render Fotos
+            const listFotos = document.getElementById('listFotos');
+            if (cvcStorage.fotos.length === 0) {
+                listFotos.innerHTML = '<p class="text-xs text-gray-500 italic col-span-full">Nenhuma foto guardada ainda.</p>';
+            } else {
+                listFotos.innerHTML = cvcStorage.fotos.map((f, index) => `
+                    <div class="bg-brand-dark p-2 rounded-xl border border-gray-800 space-y-1 relative group">
+                        <img src="${f.url}" alt="${f.nome}" class="w-full h-24 object-cover rounded-lg">
+                        <p class="text-[10px] text-gray-300 truncate">${f.nome}</p>
+                        <div class="flex justify-between items-center text-[10px]">
+                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Descarregar</a>
+                            <button type="button" onclick="apagarFicheiro('fotos', ${index})" class="text-red-400 hover:text-red-300">Apagar</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Documentos, BI, Músicas, Vídeos
+            renderizarListaGenerica('documentos', 'listDocumentos', 'Nenhum documento guardado ainda.');
+            renderizarListaGenerica('bi', 'listBi', 'Nenhum BI registado ainda.');
+            renderizarListaGenerica('musicas', 'listMusicas', 'Nenhuma música guardada ainda.');
+            renderizarListaGenerica('videos', 'listVideos', 'Nenhum vídeo guardado ainda.');
+        }
+
+        function renderizarListaGenerica(categoria, elementId, vazioTexto) {
+            const container = document.getElementById(elementId);
+            const itens = cvcStorage[categoria];
+            if (itens.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-500 italic">${vazioTexto}</p>`;
+            } else {
+                container.innerHTML = itens.map((f, index) => `
+                    <div class="bg-brand-dark p-3 rounded-xl border border-gray-800 flex justify-between items-center text-xs">
+                        <div class="space-y-0.5 truncate pr-2">
+                            <p class="font-bold text-white truncate">${f.nome}</p>
+                            <p class="text-[10px] text-gray-400">Adicionado em: ${f.data}</p>
+                        </div>
+                        <div class="flex items-center space-x-3 whitespace-nowrap">
+                            <a href="${f.url}" download="${f.nome}" class="text-brand-blue hover:underline">Descarregar / Abrir</a>
+                            <button type="button" onclick="apagarFicheiro('${categoria}', ${index})" class="text-red-400 hover:text-red-300">Apagar</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function apagarFicheiro(categoria, index) {
+            if (confirm("Tem certeza que pretende apagar este ficheiro?")) {
+                cvcStorage[categoria].splice(index, 1);
+                localStorage.setItem('cvc_private_files', JSON.stringify(cvcStorage));
+                atualizarContadores();
+            }
+        }
+
+        // Function to dynamically generate and download vCard (.vcf)
+        function downloadVCard() {
+            const vcardData = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:Camilo António Vinte Constantino",
+                "N:Constantino;Camilo;António Vinte;;",
+                "TITLE:Engenheiro Eléctrico | Manutenção Industrial | Automação & Energia",
+                "ORG:EDM - Electricidade de Moçambique",
+                "TEL;TYPE=CELL,VOICE:+258846785377",
+                "TEL;TYPE=CELL,VOICE:+258876785377",
+                "EMAIL;TYPE=HOME,INTERNET:camilovinte037@gmail.com",
+                "ADR;TYPE=HOME:;;Maputo - Matola;Matola;;;Moçambique",
+                "NOTE:Engenheiro Eléctrico especializado em Manutenção MT/BT, Inspeção Técnica, Automação Industrial e Energia Fotovoltaica.",
+                "END:VCARD"
+            ].join("\r\n");
+
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Camilo_Antonio_Vinte_Constantino.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Copy Portfolio Link to Clipboard
+        function copyPortfolioLink() {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Link do portfólio copiado com sucesso!');
+                });
+            } else {
+                const dummy = document.createElement('input');
+                document.body.appendChild(dummy);
+                dummy.value = window.location.href;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                alert('Link do portfólio copiado com sucesso!');
+            }
+        }
+
+        // Handle Quick Contact Form via WhatsApp direct redirect
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const phone = document.getElementById('senderPhone').value.trim();
+            const service = document.getElementById('serviceType').value;
+            const message = document.getElementById('messageText').value.trim();
+
+            const rawMsg = `Olá Eng. Camilo! Meu nome é ${name} (${phone}).\n\n*Área de Interesse:* ${service}\n*Detalhes:* ${message}`;
+            const whatsappUrl = `https://wa.me/258846785377?text=${encodeURIComponent(rawMsg)}`;
+            
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
